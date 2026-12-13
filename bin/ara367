@@ -1,0 +1,44 @@
+#!/bin/sh
+# Lancador do ARA 367 - Combinatoria extremal em Standard ML.
+# Acha o MLton em $SML, ~/sml-ara367 ou PATH e compila
+# src/ara367.sml para build/ara367 na primeira execucao (ou quando
+# o fonte muda). O nucleo SML nao usa sockets: serve usa o
+# despachante Python em src/web.py, que so entrega respostas do
+# nucleo (pagina, grafico e API sao calculados em Standard ML).
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+BIN="$DIR/build/ara367"
+if [ ! -x "$BIN" ] || [ "$DIR/src/ara367.sml" -nt "$BIN" ]; then
+  MLTON_BIN=""
+  if [ -n "${SML:-}" ] && [ -x "$SML" ]; then
+    MLTON_BIN="$SML"
+  fi
+  # candidatos a home: $HOME e dois niveis acima do projeto
+  for h in ${HOME:-} "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+    if [ -z "$MLTON_BIN" ] && [ -n "$h" ] && [ -x "$h/sml-ara367/usr/bin/mlton" ]; then
+      MLTON_BIN="$h/sml-ara367/usr/bin/mlton"
+    fi
+  done
+  if [ -z "$MLTON_BIN" ] && command -v mlton >/dev/null 2>&1; then
+    MLTON_BIN=$(command -v mlton)
+  fi
+  if [ -z "$MLTON_BIN" ]; then
+    echo "Erro: mlton (Standard ML) nao encontrado (procurei \$SML, ~/sml-ara367 e PATH)." >&2
+    echo "Instale com: sudo apt-get install -y mlton" >&2
+    exit 1
+  fi
+  mkdir -p "$DIR/build"
+  # allowExtendedTextConsts: a pagina HTML tem acentos em UTF-8
+  "$MLTON_BIN" -default-ann 'allowExtendedTextConsts true' \
+    -output "$BIN" "$DIR/src/ara367.sml" || exit 1
+fi
+
+if [ "$1" = "serve" ]; then
+  shift
+  PORTA=3670
+  if [ "$1" = "--port" ] && [ -n "$2" ]; then PORTA="$2";
+  elif [ -n "$1" ]; then echo "Uso: ./bin/ara367 serve [--port 3670]" >&2; exit 1; fi
+  exec python3 "$DIR/src/web.py" "$PORTA"
+fi
+
+exec "$BIN" "$@"
