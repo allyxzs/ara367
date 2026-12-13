@@ -778,3 +778,251 @@ fun pagina () =
   in
     print "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n";
     print "<meta charset=\"utf-8\">\n";
+    print "<title>ARA 367 — Combinatória extremal</title>\n";
+    print "<style>\n";
+    print "body{font-family:Georgia,serif;margin:0;color:#26301f;";
+    print "background-color:#f4f7ec;";
+    print "background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M20 0H0V20' fill='none' stroke='%23d7e3c3'/%3E%3C/svg%3E\");}\n";
+    print "header{background:#1d4d2b;color:#fff;padding:22px 28px;";
+    print "border-bottom:4px solid #b3541e;}\n";
+    print "header h1{margin:0;font-family:'Courier New',monospace;";
+    print "font-size:30px;letter-spacing:1px;}\n";
+    print "header p{margin:6px 0 0;color:#cfe3c8;font-style:italic;}\n";
+    print "main{max-width:880px;margin:24px auto;padding:0 18px 40px;}\n";
+    print "h2{font-family:'Courier New',monospace;color:#1d4d2b;";
+    print "border-bottom:2px solid #1d4d2b;padding-bottom:4px;}\n";
+    print "table{border-collapse:collapse;width:100%;background:#fffdf4;}\n";
+    print "th{background:#1d4d2b;color:#fff;text-align:left;";
+    print "padding:8px 10px;font-family:'Courier New',monospace;}\n";
+    print "td{border-bottom:1px solid #d7e3c3;padding:7px 10px;}\n";
+    print "tr:nth-child(even) td{background:#eef4e0;}\n";
+    print ".chave{display:flex;gap:0;align-items:stretch;margin:16px 0;}\n";
+    print ".rodada{flex:1;display:flex;flex-direction:column;";
+    print "justify-content:space-around;gap:10px;padding:0 14px;}\n";
+    print ".jogo{background:#fffdf4;border:2px solid #1d4d2b;";
+    print "padding:8px 10px;font-size:14px;}\n";
+    print ".jogo b{display:block;font-family:'Courier New',monospace;";
+    print "color:#1d4d2b;}\n";
+    print ".final{background:#1d4d2b;color:#fff;text-align:center;}\n";
+    print ".final b{color:#ffd98a;font-size:17px;}\n";
+    print "form{background:#fffdf4;border:1px solid #b9cba3;";
+    print "padding:12px 14px;margin:12px 0;}\n";
+    print "label{font-family:'Courier New',monospace;font-size:14px;}\n";
+    print "input,select{width:70px;padding:4px;margin:0 8px 0 4px;}\n";
+    print "button{background:#2e7d32;color:#fff;border:0;";
+    print "padding:6px 14px;cursor:pointer;font-family:inherit;}\n";
+    print "pre{background:#26301f;color:#e8f3da;padding:14px;";
+    print "overflow-x:auto;min-height:44px;}\n";
+    print "footer{color:#5a6b4c;font-size:13px;margin-top:28px;}\n";
+    print "</style>\n</head>\n<body>\n";
+    print "<header><h1>ARA 367 — Combinatória extremal</h1>";
+    print "<p>O maior conjunto sem confusão · Standard ML · porta 3670</p>";
+    print "</header>\n<main>\n";
+    print "<h2>Tabela de classificação dos teoremas</h2>\n";
+    print "<table>\n<tr><th>Pos</th><th>Teorema</th><th>Resultado</th>";
+    print "<th>Exemplo calculado</th></tr>\n";
+    print tabela;
+    print "</table>\n";
+    print "<h2>Chaveamento: quem limita quem</h2>\n";
+    print "<div class=\"chave\">\n<div class=\"rodada\">\n";
+    print "<div class=\"jogo\"><b>Mantel</b>piso(n²/4) arestas sem triângulo</div>\n";
+    print "<div class=\"jogo\"><b>Turán</b>T(n,r) sem K<sub>r+1</sub></div>\n";
+    print "<div class=\"jogo\"><b>Erdős–Ko–Rado</b>estrela C(n−1,k−1)</div>\n";
+    print "<div class=\"jogo\"><b>Sperner</b>camada do meio</div>\n";
+    print "</div>\n<div class=\"rodada\">\n";
+    print "<div class=\"jogo\"><b>Grafos</b>o extremal é o equilibrado</div>\n";
+    print "<div class=\"jogo\"><b>Famílias</b>o extremal é o simétrico</div>\n";
+    print "</div>\n<div class=\"rodada\">\n";
+    print "<div class=\"jogo final\"><b>FINAL</b>o maior conjunto sem confusão</div>\n";
+    print "</div>\n</div>\n";
+    print "<h2>Súmula: consulte a API</h2>\n";
+    print "<form id=\"f-turan\"><label>Turán n <input name=\"n\" type=\"number\" value=\"10\" min=\"2\" max=\"2000\"></label>";
+    print "<label>r <input name=\"r\" type=\"number\" value=\"3\" min=\"1\" max=\"100\"></label>";
+    print "<button>calcular</button></form>\n";
+    print "<form id=\"f-ekr\"><label>EKR n <input name=\"n\" type=\"number\" value=\"7\" min=\"1\" max=\"1000\"></label>";
+    print "<label>k <input name=\"k\" type=\"number\" value=\"3\" min=\"1\" max=\"1000\"></label>";
+    print "<button>calcular</button></form>\n";
+    print "<form id=\"f-sperner\"><label>Sperner n <input name=\"n\" type=\"number\" value=\"10\" min=\"1\" max=\"1000\"></label>";
+    print "<button>calcular</button></form>\n";
+    print "<form id=\"f-cw\"><label>Caro–Wei grafo <select name=\"grafo\">";
+    print "<option value=\"0\">petersen</option><option value=\"1\">ciclo7</option>";
+    print "<option value=\"2\">k5</option><option value=\"3\">caminho6</option>";
+    print "<option value=\"4\">estrela6</option><option value=\"5\">grade3x3</option>";
+    print "</select></label><button>calcular</button></form>\n";
+    print "<form id=\"f-zar\"><label>Zarankiewicz m <input name=\"m\" type=\"number\" value=\"4\" min=\"1\" max=\"100\"></label>";
+    print "<label>n <input name=\"n\" type=\"number\" value=\"4\" min=\"1\" max=\"100\"></label>";
+    print "<button>calcular</button></form>\n";
+    print "<pre id=\"sumula\">(o resultado aparece aqui)</pre>\n";
+    print "<h2>Gráfico</h2>\n";
+    print "<p><img src=\"/api/grafico.svg\" alt=\"Barras de ex(n,K3)\" width=\"820\"></p>\n";
+    print "<footer>ARA 367 · allyxzs · núcleo em Standard ML (MLton); ";
+    print "esta página é gerada pelo próprio núcleo.</footer>\n";
+    print "</main>\n<script>\n";
+    print "async function consulta(rota, dados){\n";
+    print "  const q = new URLSearchParams(dados).toString();\n";
+    print "  const r = await fetch(rota + '?' + q);\n";
+    print "  document.getElementById('sumula').textContent =\n";
+    print "    JSON.stringify(await r.json(), null, 2);\n}\n";
+    print "function liga(id, rota){\n";
+    print "  document.getElementById(id).addEventListener('submit', e => {\n";
+    print "    e.preventDefault();\n";
+    print "    consulta(rota, Object.fromEntries(new FormData(e.target)));\n";
+    print "  });\n}\n";
+    print "liga('f-turan','/api/turan'); liga('f-ekr','/api/ekr');\n";
+    print "liga('f-sperner','/api/sperner'); liga('f-cw','/api/caro-wei');\n";
+    print "liga('f-zar','/api/zarankiewicz');\n";
+    print "</script>\n</body>\n</html>\n"
+  end
+
+(* ---------- API JSON ---------- *)
+
+fun jsonInts xs = "[" ^ String.concatWith "," (map Int.toString xs) ^ "]"
+
+fun apiTuran (n, r) =
+  let val e = arestasTuran (n, r)
+  in
+    print ("{\"n\":" ^ Int.toString n ^ ",\"r\":" ^ Int.toString r ^
+           ",\"proibido\":\"K" ^ Int.toString (r + 1) ^
+           "\",\"ex\":" ^ Int.toString e ^
+           ",\"partes\":" ^ jsonInts (partesTuran (n, r)) ^
+           ",\"densidade\":" ^
+           fmtJson (Real.fromInt e / Real.fromLargeInt (binom (n, 2))) ^
+           ",\"limite\":" ^ fmtJson (1.0 - 1.0 / Real.fromInt r) ^ "}\n")
+  end
+
+fun apiEkr (n, k) =
+  print ("{\"n\":" ^ Int.toString n ^ ",\"k\":" ^ Int.toString k ^
+         ",\"total\":" ^ IntInf.toString (binom (n, k)) ^
+         ",\"estrela\":" ^ IntInf.toString (ekrEstrela (n, k)) ^
+         ",\"bruto\":" ^
+         (if n <= 7 andalso k <= 3
+          then Int.toString (ekrBruto (n, k)) else "null") ^ "}\n")
+
+fun apiSperner n =
+  print ("{\"n\":" ^ Int.toString n ^
+         ",\"camada\":" ^ Int.toString (n div 2) ^
+         ",\"maximo\":" ^ IntInf.toString (spernerMaximo n) ^
+         ",\"bruto\":" ^
+         (if n <= 5 then Int.toString (spernerBruto n) else "null") ^
+         "}\n")
+
+fun apiCaroWei codigo =
+  let val g = List.nth (grafos, codigo)
+  in
+    print ("{\"grafo\":\"" ^ #nome g ^
+           "\",\"vertices\":" ^ Int.toString (#n g) ^
+           ",\"arestas\":" ^ Int.toString (length (#arestas g)) ^
+           ",\"graus\":" ^ jsonInts (graus g) ^
+           ",\"caro_wei\":" ^ fmtJson (caroWei g) ^
+           ",\"alfa\":" ^ Int.toString (alfaBruto g) ^ "}\n")
+  end
+
+fun apiZarankiewicz (m, n) =
+  print ("{\"m\":" ^ Int.toString m ^ ",\"n\":" ^ Int.toString n ^
+         ",\"z\":" ^
+         (if m * n <= 16
+          then Int.toString (zarankiewiczBruto (m, n)) else "null") ^
+         ",\"cota_kst\":" ^ fmtJson (cotaKST2 (m, n)) ^ "}\n")
+
+fun apiKK (t, k) =
+  print ("{\"t\":" ^ Int.toString t ^ ",\"k\":" ^ Int.toString k ^
+         ",\"sombra_minima\":" ^ IntInf.toString (cotaKK (t, k)) ^ "}\n")
+
+(* ---------- entrada ---------- *)
+
+fun ajuda () =
+  (print "ARA 367 - Combinatoria extremal em Standard ML\n";
+   print "O maior conjunto sem confusao\n\n";
+   print "Uso: ./bin/ara367 <comando> [argumentos]\n\n";
+   print "  demo                     demonstracao deterministica\n";
+   print "  turan <n> <r>            ex(n, K_{r+1}) e o grafo de Turan\n";
+   print "  mantel <n>               ex(n, K3) = piso(n^2/4)\n";
+   print "  ekr <n> <k>              Erdos-Ko-Rado (bruto se n<=7, k<=3)\n";
+   print "  sperner <n>              maior anticadeia (bruto se n<=5)\n";
+   print "  caro-wei <grafo>         petersen, ciclo7, k5, caminho6,\n";
+   print "                           estrela6, grade3x3\n";
+   print "  zarankiewicz <m> <n>     z(m,n;2,2) (bruto se m*n<=16)\n";
+   print "  kk <t> <k>               cota de Kruskal-Katona p/ a sombra\n";
+   print "  sombra                   exemplos de sombra e conferencia KK\n";
+   print "  grafico                  SVG das barras de Mantel\n";
+   print "  pagina                   HTML da pagina web\n";
+   print "  serve [--port 3670]      web em http://127.0.0.1:3670/\n";
+   print "  test                     testes do nucleo\n";
+   print "  --version                ARA 367 1.0.0\n")
+
+fun inteiro (s, nome) =
+  case Int.fromString s of
+    SOME v => v
+  | NONE => erro ("argumento " ^ nome ^ " nao e inteiro: " ^ s)
+
+fun faixa (v, minimo, maximo, nome) =
+  if v < minimo orelse v > maximo
+  then erro (nome ^ " fora do intervalo [" ^ Int.toString minimo ^
+             ", " ^ Int.toString maximo ^ "]: " ^ Int.toString v)
+  else v
+
+fun main args =
+  case args of
+    ["--version"] => print "ARA 367 1.0.0\n"
+  | ["demo"] => demo ()
+  | ["test"] => testes ()
+  | ["grafico"] => grafico ()
+  | ["pagina"] => pagina ()
+  | ["ajuda"] => ajuda ()
+  | ["--help"] => ajuda ()
+  | ["sombra"] => cmdSombra ()
+  | ["turan", ns, rs] =>
+      cmdTuran (faixa (inteiro (ns, "n"), 2, 2000, "n"),
+                faixa (inteiro (rs, "r"), 1, 100, "r"))
+  | ["mantel", ns] =>
+      cmdMantel (faixa (inteiro (ns, "n"), 1, 2000, "n"))
+  | ["ekr", ns, ks] =>
+      let
+        val n = faixa (inteiro (ns, "n"), 1, 1000, "n")
+        val k = faixa (inteiro (ks, "k"), 1, 1000, "k")
+      in
+        if k > n then erro "k nao pode passar de n" else cmdEkr (n, k)
+      end
+  | ["sperner", ns] =>
+      let val n = faixa (inteiro (ns, "n"), 1, 1000, "n")
+      in
+        (* camada do meio so e listada para n pequeno (soma LYM) *)
+        if n <= 12 then cmdSperner n
+        else
+          print ("Sperner: maior anticadeia em 2^[" ^ Int.toString n ^
+                 "] = C(" ^ Int.toString n ^ "," ^
+                 Int.toString (n div 2) ^ ") = " ^
+                 fmtIntInf (spernerMaximo n) ^ " conjuntos\n")
+      end
+  | ["caro-wei", nome] => cmdCaroWei nome
+  | ["zarankiewicz", ms, ns] =>
+      cmdZarankiewicz (faixa (inteiro (ms, "m"), 1, 100, "m"),
+                       faixa (inteiro (ns, "n"), 1, 100, "n"))
+  | ["kk", ts, ks] =>
+      cmdKK (faixa (inteiro (ts, "t"), 0, 100000, "t"),
+             faixa (inteiro (ks, "k"), 1, 30, "k"))
+  | ["api-turan", ns, rs] =>
+      apiTuran (faixa (inteiro (ns, "n"), 2, 2000, "n"),
+                faixa (inteiro (rs, "r"), 1, 100, "r"))
+  | ["api-ekr", ns, ks] =>
+      let
+        val n = faixa (inteiro (ns, "n"), 1, 1000, "n")
+        val k = faixa (inteiro (ks, "k"), 1, 1000, "k")
+      in
+        if k > n then erro "k nao pode passar de n" else apiEkr (n, k)
+      end
+  | ["api-sperner", ns] =>
+      apiSperner (faixa (inteiro (ns, "n"), 1, 1000, "n"))
+  | ["api-caro-wei", cs] =>
+      apiCaroWei (faixa (inteiro (cs, "grafo"), 0, 5, "grafo"))
+  | ["api-zarankiewicz", ms, ns] =>
+      apiZarankiewicz (faixa (inteiro (ms, "m"), 1, 100, "m"),
+                       faixa (inteiro (ns, "n"), 1, 100, "n"))
+  | ["api-kk", ts, ks] =>
+      apiKK (faixa (inteiro (ts, "t"), 0, 100000, "t"),
+             faixa (inteiro (ks, "k"), 1, 30, "k"))
+  | _ => (ajuda (); sair OS.Process.failure)
+
+end
+
+val () = Ara367.main (CommandLine.arguments ())
