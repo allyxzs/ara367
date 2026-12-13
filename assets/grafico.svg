@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460">
+  <defs>
+    <pattern id="quadriculado" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#f4f7ec"/>
+      <path d="M20 0H0V20" fill="none" stroke="#d7e3c3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="820" height="460" fill="url(#quadriculado)"/>
+  <rect width="820" height="58" fill="#1d4d2b"/>
+  <text x="24" y="37" font-family="monospace" font-size="21" fill="#ffffff">ARA 367 - Mantel: ex(n,K3) = piso(n^2/4)</text>
+  <text x="796" y="37" text-anchor="end" font-family="monospace" font-size="15" fill="#cfe3c8">tabela de arestas</text>
+  <rect x="70" y="393" width="38" height="7" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="89" y="385" text-anchor="middle" font-size="15" fill="#1d4d2b">1</text>
+  <text x="89" y="422" text-anchor="middle" font-size="15" fill="#333333">2</text>
+  <rect x="130" y="386" width="38" height="14" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="149" y="378" text-anchor="middle" font-size="15" fill="#1d4d2b">2</text>
+  <text x="149" y="422" text-anchor="middle" font-size="15" fill="#333333">3</text>
+  <rect x="190" y="371" width="38" height="29" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="209" y="363" text-anchor="middle" font-size="15" fill="#1d4d2b">4</text>
+  <text x="209" y="422" text-anchor="middle" font-size="15" fill="#333333">4</text>
+  <rect x="250" y="356" width="38" height="44" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="269" y="348" text-anchor="middle" font-size="15" fill="#1d4d2b">6</text>
+  <text x="269" y="422" text-anchor="middle" font-size="15" fill="#333333">5</text>
+  <rect x="310" y="334" width="38" height="66" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="329" y="326" text-anchor="middle" font-size="15" fill="#1d4d2b">9</text>
+  <text x="329" y="422" text-anchor="middle" font-size="15" fill="#333333">6</text>
+  <rect x="370" y="312" width="38" height="88" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="389" y="304" text-anchor="middle" font-size="15" fill="#1d4d2b">12</text>
+  <text x="389" y="422" text-anchor="middle" font-size="15" fill="#333333">7</text>
+  <rect x="430" y="282" width="38" height="118" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="449" y="274" text-anchor="middle" font-size="15" fill="#1d4d2b">16</text>
+  <text x="449" y="422" text-anchor="middle" font-size="15" fill="#333333">8</text>
+  <rect x="490" y="253" width="38" height="147" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="509" y="245" text-anchor="middle" font-size="15" fill="#1d4d2b">20</text>
+  <text x="509" y="422" text-anchor="middle" font-size="15" fill="#333333">9</text>
+  <rect x="550" y="216" width="38" height="184" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="569" y="208" text-anchor="middle" font-size="15" fill="#1d4d2b">25</text>
+  <text x="569" y="422" text-anchor="middle" font-size="15" fill="#333333">10</text>
+  <rect x="610" y="179" width="38" height="221" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="629" y="171" text-anchor="middle" font-size="15" fill="#1d4d2b">30</text>
+  <text x="629" y="422" text-anchor="middle" font-size="15" fill="#333333">11</text>
+  <rect x="670" y="135" width="38" height="265" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="689" y="127" text-anchor="middle" font-size="15" fill="#1d4d2b">36</text>
+  <text x="689" y="422" text-anchor="middle" font-size="15" fill="#333333">12</text>
+  <rect x="730" y="90" width="38" height="310" fill="#2e7d32" stroke="#1d4d2b" stroke-width="2"/>
+  <text x="749" y="82" text-anchor="middle" font-size="15" fill="#1d4d2b">42</text>
+  <text x="749" y="422" text-anchor="middle" font-size="15" fill="#333333">13</text>
+  <polyline points="89,393 149,384 209,371 269,354 329,334 389,310 449,282 509,251 569,216 629,177 689,135 749,89" fill="none" stroke="#b3541e" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="56" y1="400" x2="796" y2="400" stroke="#1d4d2b" stroke-width="3"/>
+  <text x="796" y="445" text-anchor="end" font-size="14" fill="#555555">n vertices; tracejado: n^2/4 (sem o piso)</text>
+</svg>
